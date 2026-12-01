@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="편명 검색">
+<meta name="theme-color" content="#0b5cab">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>편명 검색기</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#14171c;--sub:#6b7280;--line:#e3e6ea;--acc:#0b5cab;--accbg:#e8f1fb;--warn:#b42318;--mine:#7a4b00;--minebg:#fff3d6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1114;--card:#191c21;--ink:#eef0f3;--sub:#9aa3af;--line:#2a2f37;--acc:#6db1ff;--accbg:#16283b;--warn:#ff8a80;--mine:#ffcf70;--minebg:#3a2d0f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;padding:max(16px,env(safe-area-inset-top)) 16px 40px}
+main{max-width:560px;margin:0 auto}
+h1{font-size:18px;margin:4px 0 14px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.row{display:flex;gap:8px;align-items:stretch}
+input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+input:focus{outline:2px solid var(--acc);border-color:transparent}
+.pfx{width:68px;text-align:center;text-transform:uppercase;font-weight:700}
+.num{flex:1;font-size:28px;font-weight:700;letter-spacing:1px}
+.rt{flex:1;text-transform:uppercase}
+button{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+button.ghost{background:var(--accbg);color:var(--acc)}
+button.del{background:transparent;color:var(--warn);padding:4px 8px;font-weight:500}
+label.fileb{display:inline-block;border-radius:10px;padding:10px 14px;background:var(--accbg);color:var(--acc);font-weight:600;cursor:pointer}
+.res{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.res:first-child{border-top:0}
+.fl{font-size:13px;color:var(--sub)}
+.route{font-size:26px;font-weight:700;letter-spacing:.5px}
+.big .route{font-size:34px}
+.tag{font-size:11px;font-weight:700;color:var(--mine);background:var(--minebg);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.hint{color:var(--sub);font-size:14px;padding:6px 0}
+.sec{font-size:13px;color:var(--sub);margin:12px 0 2px;font-weight:600}
+.msg{font-size:14px;margin-top:8px;min-height:20px}
+.msg.err{color:var(--warn)}
+.msg.ok{color:var(--acc)}
+details summary{cursor:pointer;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"＋";float:right;color:var(--sub)}
+details[open] summary::after{content:"－"}
+.foot{color:var(--sub);font-size:12px;text-align:center;margin-top:18px}
+.stack{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>✈ 편명 검색기</h1>
+
+<div class="card">
+  <div class="row">
+    <input id="pfx" class="pfx" value="KE" maxlength="2" autocapitalize="characters" autocomplete="off" aria-label="항공사 코드">
+    <input id="num" class="num" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="편명" autocomplete="off" aria-label="편명 숫자">
+  </div>
+  <div id="out"></div>
+</div>
+
+<div class="card">
+  <details id="addbox">
+    <summary>편명·노선 추가</summary>
+    <div class="stack">
+      <div class="row">
+        <input id="apfx" class="pfx" value="KE" maxlength="2" autocapitalize="characters" autocomplete="off" aria-label="항공사 코드">
+        <input id="anum" class="num" style="font-size:20px" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="편명" autocomplete="off">
+      </div>
+      <div class="row">
+        <input id="aroute" class="rt" type="text" placeholder="노선  예) ICN-NRT" autocapitalize="characters" autocomplete="off">
+        <button id="addbtn">추가</button>
+      </div>
+      <div id="amsg" class="msg"></div>
+    </div>
+    <div id="mine"></div>
+    <div class="row" style="margin-top:14px;flex-wrap:wrap">
+      <button class="ghost" id="exp">내보내기</button>
+      <label class="fileb">가져오기<input id="imp" type="file" accept="application/json,.json" hidden></label>
+    </div>
+    <div id="xmsg" class="msg"></div>
+  </details>
+</div>
+
+<div class="foot" id="foot"></div>
+</main>
+
+<script>
+(function(){
+"use strict";
+var BASE = [["ICN–AKL","KE411"],["AKL–ICN","KE412"],["ICN–ALA","KE989"],["ALA–ICN","KE990"],["ICN–AMS","KE925"],["AMS–ICN","KE926"],["ICN–AOJ","KE2193"],["AOJ–ICN","KE2194"],["ICN–ATL","KE33"],["ICN–ATL","KE35"],["ATL–ICN","KE34"],["ATL–ICN","KE36"],["ICN–BCN","KE915"],["BCN–ICN","KE916"],["ICN–BKK","KE651"],["ICN–BKK","KE653"],["ICN–BKK","KE657"],["ICN–BKK","KE659"],["ICN–BKK","KE661"],["ICN–BKK","KE667"],["ICN–BKK","KE8659"],["BKK–ICN","KE652"],["BKK–ICN","KE654"],["BKK–ICN","KE658"],["BKK–ICN","KE660"],["BKK–ICN","KE662"],["BKK–ICN","KE668"],["ICN–BNE","KE407"],["BNE–ICN","KE408"],["ICN–BOS","KE91"],["BOS–ICN","KE92"],["ICN–BUD","KE963"],["BUD–ICN","KE964"],["ICN–CAI","KE9953"],["CAI–ICN","KE9954"],["ICN–CAN","KE865"],["ICN–CAN","KE867"],["ICN–CAN","KE869"],["ICN–CAN","KE877"],["CAN–ICN","KE866"],["CAN–ICN","KE868"],["CAN–ICN","KE870"],["CAN–ICN","KE878"],["ICN–CDG","KE901"],["ICN–CDG","KE903"],["CDG–ICN","KE902"],["CDG–ICN","KE904"],["ICN–CEB","KE601"],["CEB–ICN","KE602"],["ICN–CGK","KE435"],["ICN–CGK","KE437"],["CGK–ICN","KE436"],["CGK–ICN","KE438"],["ICN–CGO","KE133"],["CGO–ICN","KE134"],["ICN–CGQ","KE189"],["CGQ–ICN","KE190"],["ICN–CKG","KE169"],["CKG–ICN","KE170"],["ICN–CNX","KE683"],["CNX–ICN","KE684"],["ICN–CRK","KE605"],["CRK–ICN","KE606"],["ICN–CSX","KE145"],["CSX–ICN","KE146"],["ICN–CTS","KE761"],["ICN–CTS","KE765"],["ICN–CTS","KE769"],["CTS–ICN","KE762"],["CTS–ICN","KE766"],["CTS–ICN","KE770"],["ICN–CXR","KE467"],["CXR–ICN","KE468"],["ICN–DAD","KE457"],["ICN–DAD","KE459"],["DAD–ICN","KE458"],["DAD–ICN","KE460"],["PUS–DAD","KE2093"],["DAD–PUS","KE2094"],["ICN–DEL","KE497"],["DEL–ICN","KE498"],["ICN–DFW","KE31"],["DFW–ICN","KE32"],["ICN–DLC","KE871"],["ICN–DLC","KE873"],["ICN–DLC","KE875"],["DLC–ICN","KE872"],["DLC–ICN","KE874"],["DLC–ICN","KE876"],["ICN–DPS","KE431"],["ICN–DPS","KE433"],["DPS–ICN","KE432"],["DPS–ICN","KE434"],["ICN–DYG","KE163"],["DYG–ICN","KE164"],["ICN–FCO","KE931"],["FCO–ICN","KE932"],["ICN–FOC","KE127"],["FOC–ICN","KE128"],["ICN–FRA","KE945"],["FRA–ICN","KE946"],["ICN–FUK","KE777"],["ICN–FUK","KE779"],["ICN–FUK","KE781"],["ICN–FUK","KE787"],["ICN–FUK","KE791"],["FUK–ICN","KE778"],["FUK–ICN","KE780"],["FUK–ICN","KE782"],["FUK–ICN","KE788"],["FUK–ICN","KE792"],["ICN–GUM","KE415"],["ICN–GUM","KE417"],["ICN–GUM","KE8419"],["GUM–ICN","KE416"],["GUM–ICN","KE418"],["GUM–ICN","KE8420"],["ICN–HAN","KE441"],["ICN–HAN","KE445"],["ICN–HAN","KE447"],["ICN–HAN","KE449"],["HAN–ICN","KE442"],["HAN–ICN","KE446"],["HAN–ICN","KE448"],["HAN–ICN","KE450"],["ICN–HGH","KE107"],["ICN–HGH","KE109"],["HGH–ICN","KE108"],["HGH–ICN","KE110"],["ICN–HKG","KE2001"],["ICN–HKG","KE2003"],["ICN–HKG","KE2005"],["ICN–HKG","KE2007"],["ICN–HKG","KE2011"],["HKG–ICN","KE2002"],["HKG–ICN","KE2004"],["HKG–ICN","KE2006"],["HKG–ICN","KE2008"],["HKG–ICN","KE2012"],["ICN–HKT","KE675"],["ICN–HKT","KE677"],["HKT–ICN","KE676"],["HKT–ICN","KE678"],["GMP–HND","KE2101"],["GMP–HND","KE2103"],["GMP–HND","KE2105"],["GMP–HND","KE2107"],["GMP–HND","KE2109"],["GMP–HND","KE2111"],["HND–GMP","KE2102"],["HND–GMP","KE2104"],["HND–GMP","KE2106"],["HND–GMP","KE2108"],["HND–GMP","KE2110"],["HND–GMP","KE2112"],["ICN–HND","KE751"],["ICN–HND","KE755"],["HND–ICN","KE752"],["HND–ICN","KE756"],["ICN–HNL","KE51"],["ICN–HNL","KE53"],["HNL–ICN","KE52"],["HNL–ICN","KE54"],["ICN–HRB","KE197"],["HRB–ICN","KE198"],["ICN–IAD","KE93"],["IAD–ICN","KE94"],["ICN–IST","KE955"],["IST–ICN","KE956"],["ICN–JFK","KE81"],["ICN–JFK","KE83"],["ICN–JFK","KE85"],["ICN–JFK","KE87"],["JFK–ICN","KE82"],["JFK–ICN","KE84"],["JFK–ICN","KE86"],["JFK–ICN","KE88"],["ICN–KIJ","KE2197"],["KIJ–ICN","KE2198"],["GMP–KIX","KE2115"],["GMP–KIX","KE2117"],["GMP–KIX","KE2119"],["GMP–KIX","KE2121"],["KIX–GMP","KE2116"],["KIX–GMP","KE2118"],["KIX–GMP","KE2120"],["KIX–GMP","KE2122"],["ICN–KIX","KE721"],["ICN–KIX","KE723"],["ICN–KIX","KE725"],["ICN–KIX","KE727"],["ICN–KIX","KE729"],["ICN–KIX","KE733"],["ICN–KIX","KE735"],["ICN–KIX","KE737"],["ICN–KIX","KE739"],["KIX–ICN","KE722"],["KIX–ICN","KE724"],["KIX–ICN","KE726"],["KIX–ICN","KE728"],["KIX–ICN","KE730"],["KIX–ICN","KE734"],["KIX–ICN","KE736"],["KIX–ICN","KE738"],["KIX–ICN","KE740"],["ICN–KMG","KE161"],["KMG–ICN","KE162"],["ICN–KMI","KE2163"],["KMI–ICN","KE2164"],["ICN–KMQ","KE2189"],["KMQ–ICN","KE2190"],["ICN–KOJ","KE2179"],["ICN–KOJ","KE2181"],["KOJ–ICN","KE2180"],["KOJ–ICN","KE2182"],["ICN–KTM","KE695"],["KTM–ICN","KE696"],["ICN–KUL","KE427"],["KUL–ICN","KE428"],["ICN–LAS","KE5"],["ICN–LAS","KE8007"],["ICN–LAS","KE8009"],["LAS–ICN","KE6"],["LAS–ICN","KE8008"],["LAS–ICN","KE8010"],["ICN–LAX","KE11"],["ICN–LAX","KE15"],["ICN–LAX","KE17"],["ICN–LAX","KE19"],["LAX–ICN","KE12"],["LAX–ICN","KE16"],["LAX–ICN","KE18"],["LAX–ICN","KE20"],["ICN–LHR","KE907"],["ICN–LHR","KE909"],["LHR–ICN","KE908"],["LHR–ICN","KE910"],["ICN–LIS","KE921"],["LIS–ICN","KE922"],["ICN–MAD","KE913"],["MAD–ICN","KE914"],["ICN–MEL","KE409"],["MEL–ICN","KE410"],["ICN–MFM","KE2015"],["MFM–ICN","KE2016"],["ICN–MNL","KE615"],["ICN–MNL","KE621"],["ICN–MNL","KE623"],["ICN–MNL","KE625"],["ICN–MNL","KE629"],["MNL–ICN","KE616"],["MNL–ICN","KE622"],["MNL–ICN","KE624"],["MNL–ICN","KE626"],["MNL–ICN","KE630"],["ICN–MXP","KE927"],["MXP–ICN","KE928"],["ICN–NGO","KE743"],["ICN–NGO","KE745"],["ICN–NGO","KE747"],["ICN–NGO","KE749"],["NGO–ICN","KE744"],["NGO–ICN","KE746"],["NGO–ICN","KE748"],["NGO–ICN","KE750"],["PUS–NGO","KE2133"],["NGO–PUS","KE2134"],["ICN–NGS","KE2191"],["NGS–ICN","KE2192"],["ICN–NKG","KE101"],["ICN–NKG","KE103"],["NKG–ICN","KE102"],["NKG–ICN","KE104"],["CJU–NRT","KE2125"],["NRT–CJU","KE2126"],["ICN–NRT","KE701"],["ICN–NRT","KE703"],["ICN–NRT","KE705"],["ICN–NRT","KE707"],["ICN–NRT","KE711"],["ICN–NRT","KE713"],["ICN–NRT","KE715"],["ICN–NRT","KE717"],["NRT–ICN","KE702"],["NRT–ICN","KE704"],["NRT–ICN","KE706"],["NRT–ICN","KE708"],["NRT–ICN","KE712"],["NRT–ICN","KE714"],["NRT–ICN","KE716"],["NRT–ICN","KE718"],["PUS–NRT","KE2129"],["PUS–NRT","KE2131"],["NRT–PUS","KE2130"],["NRT–PUS","KE2132"],["ICN–OIT","KE2177"],["OIT–ICN","KE2178"],["ICN–OKA","KE2147"],["ICN–OKA","KE2149"],["OKA–ICN","KE2148"],["OKA–ICN","KE2150"],["ICN–OKJ","KE2185"],["OKJ–ICN","KE2186"],["ICN–ORD","KE37"],["ORD–ICN","KE38"],["CJU–PEK","KE2065"],["CJU–PEK","KE2067"],["PEK–CJU","KE2066"],["PEK–CJU","KE2068"],["GMP–PEK","KE2049"],["GMP–PEK","KE2051"],["PEK–GMP","KE2050"],["PEK–GMP","KE2052"],["ICN–PEK","KE851"],["ICN–PEK","KE853"],["ICN–PEK","KE855"],["ICN–PEK","KE859"],["ICN–PEK","KE861"],["ICN–PEK","KE863"],["PEK–ICN","KE852"],["PEK–ICN","KE854"],["PEK–ICN","KE856"],["PEK–ICN","KE860"],["PEK–ICN","KE862"],["PEK–ICN","KE864"],["PUS–PEK","KE2223"],["PEK–PUS","KE2224"],["ICN–PQC","KE485"],["PQC–ICN","KE486"],["ICN–PRG","KE969"],["PRG–ICN","KE970"],["ICN–PVG","KE881"],["ICN–PVG","KE883"],["ICN–PVG","KE885"],["ICN–PVG","KE887"],["ICN–PVG","KE889"],["ICN–PVG","KE891"],["ICN–PVG","KE893"],["PVG–ICN","KE882"],["PVG–ICN","KE884"],["PVG–ICN","KE886"],["PVG–ICN","KE888"],["PVG–ICN","KE890"],["PVG–ICN","KE892"],["PVG–ICN","KE894"],["PUS–PVG","KE2071"],["PVG–PUS","KE2072"],["ICN–RGN","KE491"],["RGN–ICN","KE492"],["ICN–RMQ","KE2031"],["RMQ–ICN","KE2032"],["ICN–SDJ","KE2195"],["SDJ–ICN","KE2196"],["ICN–SEA","KE41"],["ICN–SEA","KE47"],["SEA–ICN","KE42"],["SEA–ICN","KE48"],["ICN–SFO","KE23"],["ICN–SFO","KE27"],["SFO–ICN","KE24"],["SFO–ICN","KE28"],["ICN–SGN","KE469"],["ICN–SGN","KE471"],["ICN–SGN","KE475"],["ICN–SGN","KE477"],["ICN–SGN","KE479"],["SGN–ICN","KE470"],["SGN–ICN","KE472"],["SGN–ICN","KE476"],["SGN–ICN","KE478"],["SGN–ICN","KE480"],["GMP–SHA","KE2057"],["GMP–SHA","KE2059"],["SHA–GMP","KE2058"],["SHA–GMP","KE2060"],["ICN–SHE","KE831"],["ICN–SHE","KE833"],["SHE–ICN","KE832"],["SHE–ICN","KE834"],["ICN–SIN","KE641"],["ICN–SIN","KE643"],["ICN–SIN","KE645"],["ICN–SIN","KE647"],["ICN–SIN","KE8645"],["SIN–ICN","KE642"],["SIN–ICN","KE644"],["SIN–ICN","KE646"],["SIN–ICN","KE648"],["ICN–SYD","KE401"],["ICN–SYD","KE403"],["SYD–ICN","KE402"],["SYD–ICN","KE404"],["ICN–SZX","KE835"],["ICN–SZX","KE837"],["ICN–SZX","KE8837"],["SZX–ICN","KE836"],["SZX–ICN","KE838"],["SZX–ICN","KE8838"],["ICN–TAO","KE841"],["ICN–TAO","KE843"],["TAO–ICN","KE842"],["TAO–ICN","KE844"],["PUS–TAO","KE2081"],["TAO–PUS","KE2082"],["ICN–TAS","KE991"],["TAS–ICN","KE992"],["ICN–TPE","KE2021"],["ICN–TPE","KE2025"],["ICN–TPE","KE2027"],["ICN–TPE","KE2029"],["TPE–ICN","KE2022"],["TPE–ICN","KE2026"],["TPE–ICN","KE2028"],["TPE–ICN","KE2030"],["PUS–TPE","KE2085"],["TPE–PUS","KE2086"],["ICN–TSN","KE805"],["ICN–TSN","KE809"],["TSN–ICN","KE806"],["TSN–ICN","KE810"],["ICN–UBN","KE2043"],["ICN–UBN","KE2045"],["UBN–ICN","KE2044"],["UBN–ICN","KE2046"],["ICN–UKB","KE2167"],["ICN–UKB","KE2171"],["ICN–UKB","KE2173"],["UKB–ICN","KE2168"],["UKB–ICN","KE2172"],["UKB–ICN","KE2174"],["ICN–VIE","KE937"],["VIE–ICN","KE938"],["ICN–WUH","KE159"],["WUH–ICN","KE160"],["ICN–XIY","KE137"],["ICN–XIY","KE139"],["XIY–ICN","KE138"],["XIY–ICN","KE140"],["ICN–XMN","KE125"],["XMN–ICN","KE126"],["ICN–YNJ","KE115"],["ICN–YNJ","KE117"],["YNJ–ICN","KE116"],["YNJ–ICN","KE118"],["ICN–YVR","KE71"],["ICN–YVR","KE75"],["YVR–ICN","KE72"],["YVR–ICN","KE76"],["ICN–YYZ","KE77"],["YYZ–ICN","KE78"],["ICN–ZRH","KE941"],["ZRH–ICN","KE942"]];
+var KEY = "ke-lookup-custom-v1";
+var $ = function(id){return document.getElementById(id);};
+
+function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[];}catch(e){return [];}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(custom));return true;}catch(e){return false;}}
+var custom = load();   // [{f:"KE411", r:"ICN–AKL"}]
+
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function pretty(r){return r.split("–").join(" → ");}
+function normPfx(s){s=(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");return s.length===2?s:"KE";}
+function normNum(s){var d=(s||"").replace(/\D/g,"");if(!d)return "";var n=parseInt(d,10);return n>0?String(n):"";}
+function normRoute(s){var m=(s||"").toUpperCase().match(/[A-Z]{3}/g);return (m&&m.length>=2)?m.join("–"):"";}
+function fkey(p,n){return p+n;}
+
+var index = {};   // flight -> [{r, mine, i}]
+function rebuild(){
+  index = {};
+  BASE.forEach(function(x){(index[x[1]]=index[x[1]]||[]).push({r:x[0],mine:false});});
+  custom.forEach(function(x,i){(index[x.f]=index[x.f]||[]).push({r:x.r,mine:true,i:i});});
+}
+
+function resultRow(f,item,big){
+  var d=el("div","res"+(big?" big":""));
+  var left=el("div");
+  var fl=el("div","fl",f.slice(0,2)+" "+f.slice(2));
+  if(item.mine)fl.appendChild(el("span","tag","추가"));
+  left.appendChild(fl);
+  left.appendChild(el("div","route",pretty(item.r)));
+  d.appendChild(left);
+  if(item.mine){
+    var b=el("button","del","삭제");
+    b.onclick=function(){removeCustom(item.i);};
+    d.appendChild(b);
+  }
+  return d;
+}
+
+function render(){
+  var out=$("out");out.textContent="";
+  var p=normPfx($("pfx").value), raw=$("num").value.replace(/\D/g,""), n=normNum(raw);
+  if(!raw){out.appendChild(el("div","hint","편명 숫자를 입력하세요 (기본 KE)"));return;}
+  var key=fkey(p,n), exact=index[key]||[];
+  if(exact.length){
+    exact.forEach(function(it){out.appendChild(resultRow(key,it,true));});
+  }else{
+    out.appendChild(el("div","hint",p+" "+n+" — 등록된 노선이 없습니다"));
+    var b=el("button","ghost","이 편명으로 추가");
+    b.onclick=function(){
+      $("addbox").open=true;$("apfx").value=p;$("anum").value=n;$("aroute").focus();
+    };
+    out.appendChild(b);
+  }
+  // 비슷한 편명 (앞자리 일치)
+  var sims=Object.keys(index).filter(function(k){return k!==key&&k.indexOf(p)===0&&k.slice(2).indexOf(raw.replace(/^0+/,""))===0;});
+  sims.sort(function(a,b){return (+a.slice(2))-(+b.slice(2));});
+  if(sims.length&&raw.replace(/^0+/,"")){
+    out.appendChild(el("div","sec","비슷한 편명 ("+Math.min(sims.length,12)+"/"+sims.length+")"));
+    sims.slice(0,12).forEach(function(k){index[k].forEach(function(it){out.appendChild(resultRow(k,it,false));});});
+  }
+}
+
+function renderMine(){
+  var box=$("mine");box.textContent="";
+  if(!custom.length)return;
+  box.appendChild(el("div","sec","내가 추가한 항목 ("+custom.length+")"));
+  custom.forEach(function(x,i){box.appendChild(resultRow(x.f,{r:x.r,mine:true,i:i},false));});
+}
+
+function foot(){
+  $("foot").textContent="내장 "+BASE.length+"편 · 추가 "+custom.length+"편 · 대한항공 국제선 (AeroLOPA/OAG 기준, 2026-12-01~2027-03-31 스케줄)";
+}
+
+function refresh(){rebuild();render();renderMine();foot();}
+
+function msg(id,text,cls){var m=$(id);m.textContent=text;m.className="msg "+(cls||"");}
+
+function removeCustom(i){
+  custom.splice(i,1);
+  if(!save())msg("xmsg","저장 실패: 이 브라우저에서는 보관되지 않습니다. 내보내기를 사용하세요.","err");
+  refresh();
+}
+
+function addEntry(){
+  var p=normPfx($("apfx").value), n=normNum($("anum").value), r=normRoute($("aroute").value);
+  if(!n){msg("amsg","편명 숫자를 입력하세요.","err");return;}
+  if(!r){msg("amsg","노선은 공항코드 2개 이상으로 입력하세요. 예) ICN-NRT","err");return;}
+  var f=fkey(p,n);
+  var dup=(index[f]||[]).some(function(it){return it.r===r;});
+  if(dup){msg("amsg",p+" "+n+" "+pretty(r)+" 은(는) 이미 있습니다.","err");return;}
+  custom.push({f:f,r:r});
+  var ok=save();
+  msg("amsg",ok?("추가됨: "+p+" "+n+"  "+pretty(r)):"추가했지만 저장되지 않았습니다. 내보내기로 백업하세요.",ok?"ok":"err");
+  $("anum").value="";$("aroute").value="";
+  $("num").value=n;$("pfx").value=p;
+  refresh();
+  $("anum").focus();
+}
+
+$("num").addEventListener("input",render);
+$("pfx").addEventListener("input",render);
+$("addbtn").addEventListener("click",addEntry);
+$("aroute").addEventListener("keydown",function(e){if(e.key==="Enter")addEntry();});
+$("anum").addEventListener("keydown",function(e){if(e.key==="Enter")$("aroute").focus();});
+
+$("exp").addEventListener("click",function(){
+  if(!custom.length){msg("xmsg","내보낼 추가 항목이 없습니다.","err");return;}
+  var blob=new Blob([JSON.stringify(custom,null,1)],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="ke-lookup-custom.json";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  msg("xmsg","내보냈습니다 ("+custom.length+"건).","ok");
+});
+
+$("imp").addEventListener("change",function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    try{
+      var arr=JSON.parse(rd.result),added=0;
+      if(!Array.isArray(arr))throw 0;
+      arr.forEach(function(x){
+        if(!x||typeof x.f!=="string"||typeof x.r!=="string")return;
+        var m=x.f.toUpperCase().replace(/\s+/g,"").match(/^([A-Z0-9]{2})(\d{1,4})$/);
+        var r=normRoute(x.r);if(!m||!r)return;
+        var k=m[1]+normNum(m[2]);
+        if((index[k]||[]).some(function(it){return it.r===r;}))return;
+        custom.push({f:k,r:r});rebuild();added++;
+      });
+      var ok=save();
+      msg("xmsg",added+"건 가져왔습니다."+(ok?"":" (저장 실패 — 다시 내보내기로 백업하세요)"),ok?"ok":"err");
+      refresh();
+    }catch(e){msg("xmsg","가져오기 실패: 올바른 JSON 파일이 아닙니다.","err");}
+  };
+  rd.readAsText(f);this.value="";
+});
+
+if(location.protocol==="https:"||location.hostname==="localhost"){
+  if("serviceWorker" in navigator){
+    window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
+  }
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+}
+refresh();
+$("num").focus();
+})();
+</script>
+</body>
+</html>
