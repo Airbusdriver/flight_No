@@ -1,4 +1,4 @@
-const CACHE = "ke-lookup-v1";   // 데이터·화면을 바꿔 배포할 때 v2, v3 ... 로 올리기
+const CACHE = "ke-lookup-v2";   // 데이터·화면을 바꿔 배포할 때 v2, v3 ... 로 올리기
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
