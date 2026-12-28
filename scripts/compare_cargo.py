@@ -22,9 +22,9 @@ for x in live["flights"]:
 def codes(route):
     return set(re.findall(r"\b[A-Z]{3}\b", route))
 
-only_skd = sorted((f for f in skd if f not in seen), key=lambda f: int(f[2:]))
+only_skd = sorted((f for f in skd if f not in seen), key=lambda f: int(re.sub(r"\D","",f)))
 only_live = sorted((f for f, v in seen.items() if f not in skd and f not in pax and any(i.get("cargo") for i in v)),
-                   key=lambda f: int(f[2:]))
+                   key=lambda f: int(re.sub(r"\D","",f)))
 mismatch = []
 for f, v in seen.items():
     if f not in skd: continue

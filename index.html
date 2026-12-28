@@ -187,7 +187,7 @@ function renderMine(){
 
 function foot(){
   var nc=BASE.filter(function(x){return x[2];}).length;
-  $("foot").textContent="내장 "+BASE.length+"편(화물 "+nc+") · 추가 "+custom.length+"편"+(LIVE.generated?" · 자동 갱신 "+LIVE.generated.slice(0,10)+"("+(LIVE.flights||[]).length+"편)":"")+" · 여객: AeroLOPA/OAG 2026-12-01~2027-03-31 · 화물: 2026년 12월 SKD 일부(화물 노선은 원본 표기 그대로, 구간 방향 미확정)";
+  $("foot").textContent="내장 "+BASE.length+"편(화물 "+nc+") · 추가 "+custom.length+"편"+(LIVE.generated?" · 인천 노선 자동 갱신(인천국제공항공사) "+LIVE.generated.slice(0,10)+"("+(LIVE.flights||[]).length+"편)":"")+" · 여객: AeroLOPA/OAG 2026-12-01~2027-03-31 · 화물: 2026년 12월 SKD 일부(화물 노선은 원본 표기 그대로, 구간 방향 미확정)";
 }
 
 function refresh(){rebuild();render();renderMine();foot();}
