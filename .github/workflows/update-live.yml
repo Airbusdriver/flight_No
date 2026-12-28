@@ -2,6 +2,7 @@ name: update-live
 on:
   schedule:
     - cron: "30 21 * * 0"   # 매주 월요일 06:30 KST (= 일요일 21:30 UTC)
+    - cron: "30 3 * * 1"    # 월요일 12:30 KST — 아침 실행이 연결 실패했을 때를 위한 예비(중복 실행해도 무해)
   workflow_dispatch:
     inputs:
       lookahead_days:
