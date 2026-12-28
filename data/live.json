@@ -1,13 +1,10 @@
 {
-"generated": "2026-12-28T11:23+09:00",
-"source": "AeroDataBox",
+"generated": "2026-12-28T14:09+09:00",
+"source": "인천국제공항공사 (공공데이터포털)",
 "airports": [
-"ICN",
-"GMP",
-"CJU",
-"PUS"
+"ICN"
 ],
-"lookahead_days": 1,
+"lookahead_days": 7,
 "flights": [
 {
 "f": "KE412",
@@ -19,6 +16,27 @@
 {
 "f": "KE926",
 "r": "AMS–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": false
+},
+{
+"f": "KE8536",
+"r": "AMS–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE9518",
+"r": "AMS–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE2194",
+"r": "AOJ–ICN",
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
@@ -36,6 +54,20 @@
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE8256",
+"r": "ATL–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE8262",
+"r": "ATL–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE916",
@@ -87,6 +119,13 @@
 "cargo": false
 },
 {
+"f": "KE8392",
+"r": "BKK–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
 "f": "KE408",
 "r": "BNE–ICN",
 "first": "2026-12-28",
@@ -99,6 +138,27 @@
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE964",
+"r": "BUD–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": false
+},
+{
+"f": "KE320",
+"r": "CAN–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE322",
+"r": "CAN–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE866",
@@ -123,6 +183,13 @@
 },
 {
 "f": "KE902",
+"r": "CDG–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": false
+},
+{
+"f": "KE904",
 "r": "CDG–ICN",
 "first": "2026-12-28",
 "last": "2026-12-28",
@@ -157,435 +224,22 @@
 "cargo": false
 },
 {
+"f": "KE328",
+"r": "CGO–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE9328",
+"r": "CGO–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
 "f": "KE190",
 "r": "CGQ–ICN",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1702",
-"r": "CJU–CJJ",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1712",
-"r": "CJU–CJJ",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1716",
-"r": "CJU–CJJ",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1720",
-"r": "CJU–CJJ",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1722",
-"r": "CJU–CJJ",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1726",
-"r": "CJU–CJJ",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1728",
-"r": "CJU–CJJ",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1730",
-"r": "CJU–CJJ",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1752",
-"r": "CJU–CJJ",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1104",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1110",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1122",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1130",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1150",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1154",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1156",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1168",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1174",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1180",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1202",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1208",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1216",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1224",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1228",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1236",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1244",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1262",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1268",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1284",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1298",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1308",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1316",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1318",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1326",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1342",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1360",
-"r": "CJU–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1586",
-"r": "CJU–HIN",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE799P",
-"r": "CJU–ICN",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1604",
-"r": "CJU–KWJ",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1610",
-"r": "CJU–KWJ",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1612",
-"r": "CJU–KWJ",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1614",
-"r": "CJU–KWJ",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1618",
-"r": "CJU–KWJ",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1622",
-"r": "CJU–KWJ",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1624",
-"r": "CJU–KWJ",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE2125",
-"r": "CJU–NRT",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE2065",
-"r": "CJU–PEK",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1508",
-"r": "CJU–PUS",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1530",
-"r": "CJU–PUS",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1542",
-"r": "CJU–PUS",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1548",
-"r": "CJU–PUS",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1558",
-"r": "CJU–PUS",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1562",
-"r": "CJU–PUS",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1632",
-"r": "CJU–RSU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1636",
-"r": "CJU–RSU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1640",
-"r": "CJU–RSU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1566",
-"r": "CJU–TAE",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1570",
-"r": "CJU–TAE",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1574",
-"r": "CJU–TAE",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1576",
-"r": "CJU–TAE",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1596",
-"r": "CJU–USN",
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
@@ -696,11 +350,39 @@
 "cargo": false
 },
 {
+"f": "KE164",
+"r": "DYG–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": false
+},
+{
 "f": "KE932",
 "r": "FCO–ICN",
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE128",
+"r": "FOC–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": false
+},
+{
+"f": "KE518",
+"r": "FRA–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE538",
+"r": "FRA–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE946",
@@ -745,431 +427,11 @@
 "cargo": false
 },
 {
-"f": "KE1003",
-"r": "GMP–CJU",
+"f": "KE278",
+"r": "GDL–ICN",
 "first": "2026-12-28",
 "last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1009",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1013",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1017",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1025",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1039",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1041",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1053",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1059",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1067",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1075",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1087",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1089",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1097",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1103",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1107",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1109",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1115",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1127",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1141",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1143",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1157",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1161",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1169",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1177",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1185",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1193",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1197",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1209",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1217",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1223",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1235",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1359",
-"r": "GMP–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE2101",
-"r": "GMP–HND",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE2103",
-"r": "GMP–HND",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE2105",
-"r": "GMP–HND",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE2107",
-"r": "GMP–HND",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE2109",
-"r": "GMP–HND",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE2111",
-"r": "GMP–HND",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE2115",
-"r": "GMP–KIX",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE2117",
-"r": "GMP–KIX",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE2119",
-"r": "GMP–KIX",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE2121",
-"r": "GMP–KIX",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1901",
-"r": "GMP–KWJ",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1907",
-"r": "GMP–KWJ",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE2049",
-"r": "GMP–PEK",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE2051",
-"r": "GMP–PEK",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1803",
-"r": "GMP–PUS",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1811",
-"r": "GMP–PUS",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1813",
-"r": "GMP–PUS",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1815",
-"r": "GMP–PUS",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1819",
-"r": "GMP–PUS",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1833",
-"r": "GMP–PUS",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1835",
-"r": "GMP–PUS",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1839",
-"r": "GMP–PUS",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1913",
-"r": "GMP–RSU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1917",
-"r": "GMP–RSU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE2057",
-"r": "GMP–SHA",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE2059",
-"r": "GMP–SHA",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1843",
-"r": "GMP–USN",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1847",
-"r": "GMP–USN",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
+"cargo": true
 },
 {
 "f": "KE416",
@@ -1184,6 +446,13 @@
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE362",
+"r": "HAN–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE442",
@@ -1214,6 +483,13 @@
 "cargo": false
 },
 {
+"f": "KE156",
+"r": "HFE–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": false
+},
+{
 "f": "KE108",
 "r": "HGH–ICN",
 "first": "2026-12-28",
@@ -1233,6 +509,20 @@
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE310",
+"r": "HKG–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE314",
+"r": "HKG–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE2002",
@@ -1268,6 +558,20 @@
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE8314",
+"r": "HKG–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE9314",
+"r": "HKG–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE676",
@@ -1333,8 +637,29 @@
 "cargo": false
 },
 {
-"f": "KE281",
-"r": "ICN–ANC",
+"f": "KE925",
+"r": "ICN–AMS",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": false
+},
+{
+"f": "KE8535",
+"r": "ICN–AMS",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE9517",
+"r": "ICN–AMS",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE2193",
+"r": "ICN–AOJ",
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
@@ -1352,6 +677,20 @@
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE8255",
+"r": "ICN–ATL",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE8261",
+"r": "ICN–ATL",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE915",
@@ -1403,6 +742,13 @@
 "cargo": false
 },
 {
+"f": "KE8391",
+"r": "ICN–BKK",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
 "f": "KE407",
 "r": "ICN–BNE",
 "first": "2026-12-28",
@@ -1415,6 +761,27 @@
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE963",
+"r": "ICN–BUD",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": false
+},
+{
+"f": "KE319",
+"r": "ICN–CAN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE321",
+"r": "ICN–CAN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE865",
@@ -1478,6 +845,20 @@
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE327",
+"r": "ICN–CGO",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE9327",
+"r": "ICN–CGO",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE189",
@@ -1592,11 +973,39 @@
 "cargo": false
 },
 {
+"f": "KE163",
+"r": "ICN–DYG",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": false
+},
+{
 "f": "KE931",
 "r": "ICN–FCO",
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE127",
+"r": "ICN–FOC",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": false
+},
+{
+"f": "KE517",
+"r": "ICN–FRA",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE537",
+"r": "ICN–FRA",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE945",
@@ -1641,6 +1050,13 @@
 "cargo": false
 },
 {
+"f": "KE277",
+"r": "ICN–GDL",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
 "f": "KE415",
 "r": "ICN–GUM",
 "first": "2026-12-28",
@@ -1653,6 +1069,13 @@
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE361",
+"r": "ICN–HAN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE441",
@@ -1683,6 +1106,13 @@
 "cargo": false
 },
 {
+"f": "KE155",
+"r": "ICN–HFE",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": false
+},
+{
 "f": "KE107",
 "r": "ICN–HGH",
 "first": "2026-12-28",
@@ -1702,6 +1132,20 @@
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE309",
+"r": "ICN–HKG",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE313",
+"r": "ICN–HKG",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE2001",
@@ -1737,6 +1181,20 @@
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE8313",
+"r": "ICN–HKG",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE9313",
+"r": "ICN–HKG",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE675",
@@ -1830,11 +1288,46 @@
 "cargo": false
 },
 {
+"f": "KE249",
+"r": "ICN–JFK",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE251",
+"r": "ICN–JFK",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE257",
+"r": "ICN–JFK",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE8257",
+"r": "ICN–JFK",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
 "f": "KE2197",
 "r": "ICN–KIJ",
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE553",
+"r": "ICN–KIX",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE721",
@@ -1949,6 +1442,20 @@
 "cargo": false
 },
 {
+"f": "KE695",
+"r": "ICN–KTM",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": false
+},
+{
+"f": "KE381",
+"r": "ICN–KUL",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
 "f": "KE427",
 "r": "ICN–KUL",
 "first": "2026-12-28",
@@ -1957,6 +1464,13 @@
 },
 {
 "f": "KE5",
+"r": "ICN–LAS",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": false
+},
+{
+"f": "KE8007",
 "r": "ICN–LAS",
 "first": "2026-12-28",
 "last": "2026-12-28",
@@ -1991,6 +1505,48 @@
 "cargo": false
 },
 {
+"f": "KE207",
+"r": "ICN–LAX",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE213",
+"r": "ICN–LAX",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE8203",
+"r": "ICN–LAX",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE8207",
+"r": "ICN–LAX",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE9203",
+"r": "ICN–LAX",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE503",
+"r": "ICN–LHR",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
 "f": "KE907",
 "r": "ICN–LHR",
 "first": "2026-12-28",
@@ -2007,6 +1563,27 @@
 {
 "f": "KE921",
 "r": "ICN–LIS",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": false
+},
+{
+"f": "KE591",
+"r": "ICN–MAD",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE913",
+"r": "ICN–MAD",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": false
+},
+{
+"f": "KE409",
+"r": "ICN–MEL",
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
@@ -2054,11 +1631,25 @@
 "cargo": false
 },
 {
+"f": "KE513",
+"r": "ICN–MXP",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
 "f": "KE927",
 "r": "ICN–MXP",
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE9575",
+"r": "ICN–MXP",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE743",
@@ -2108,6 +1699,13 @@
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE551",
+"r": "ICN–NRT",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE701",
@@ -2166,6 +1764,20 @@
 "cargo": false
 },
 {
+"f": "KE8551",
+"r": "ICN–NRT",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE9551",
+"r": "ICN–NRT",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
 "f": "KE2177",
 "r": "ICN–OIT",
 "first": "2026-12-28",
@@ -2187,11 +1799,74 @@
 "cargo": false
 },
 {
+"f": "KE2185",
+"r": "ICN–OKJ",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": false
+},
+{
 "f": "KE37",
 "r": "ICN–ORD",
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE231",
+"r": "ICN–ORD",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE259",
+"r": "ICN–ORD",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE283",
+"r": "ICN–ORD",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE8231",
+"r": "ICN–ORD",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE8283",
+"r": "ICN–ORD",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE9231",
+"r": "ICN–ORD",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE541",
+"r": "ICN–OSL",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE8541",
+"r": "ICN–OSL",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE851",
@@ -2234,6 +1909,20 @@
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE363",
+"r": "ICN–PEN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE373",
+"r": "ICN–PEN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE485",
@@ -2285,6 +1974,27 @@
 "cargo": false
 },
 {
+"f": "KE315",
+"r": "ICN–PVG",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE325",
+"r": "ICN–PVG",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE335",
+"r": "ICN–PVG",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
 "f": "KE881",
 "r": "ICN–PVG",
 "first": "2026-12-28",
@@ -2334,6 +2044,13 @@
 "cargo": false
 },
 {
+"f": "KE491",
+"r": "ICN–RGN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": false
+},
+{
 "f": "KE2031",
 "r": "ICN–RMQ",
 "first": "2026-12-28",
@@ -2362,6 +2079,20 @@
 "cargo": false
 },
 {
+"f": "KE233",
+"r": "ICN–SEA",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE261",
+"r": "ICN–SEA",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
 "f": "KE23",
 "r": "ICN–SFO",
 "first": "2026-12-28",
@@ -2374,6 +2105,13 @@
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE341",
+"r": "ICN–SGN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE469",
@@ -2425,6 +2163,13 @@
 "cargo": false
 },
 {
+"f": "KE353",
+"r": "ICN–SIN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
 "f": "KE641",
 "r": "ICN–SIN",
 "first": "2026-12-28",
@@ -2451,6 +2196,13 @@
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE8385",
+"r": "ICN–SIN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE401",
@@ -2537,6 +2289,13 @@
 "cargo": false
 },
 {
+"f": "KE317",
+"r": "ICN–TSN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
 "f": "KE805",
 "r": "ICN–TSN",
 "first": "2026-12-28",
@@ -2584,6 +2343,13 @@
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE273",
+"r": "ICN–VCP",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE937",
@@ -2635,6 +2401,13 @@
 "cargo": false
 },
 {
+"f": "KE121",
+"r": "ICN–YNZ",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": false
+},
+{
 "f": "KE71",
 "r": "ICN–YVR",
 "first": "2026-12-28",
@@ -2654,6 +2427,20 @@
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE281",
+"r": "ICN–YYZ",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE285",
+"r": "ICN–YYZ",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE956",
@@ -2691,11 +2478,53 @@
 "cargo": false
 },
 {
+"f": "KE250",
+"r": "JFK–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE252",
+"r": "JFK–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE258",
+"r": "JFK–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE8250",
+"r": "JFK–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE8258",
+"r": "JFK–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
 "f": "KE2198",
 "r": "KIJ–ICN",
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE554",
+"r": "KIX–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE722",
@@ -2810,6 +2639,20 @@
 "cargo": false
 },
 {
+"f": "KE696",
+"r": "KTM–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": false
+},
+{
+"f": "KE382",
+"r": "KUL–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
 "f": "KE428",
 "r": "KUL–ICN",
 "first": "2026-12-28",
@@ -2852,11 +2695,53 @@
 "cargo": false
 },
 {
+"f": "KE208",
+"r": "LAX–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE214",
+"r": "LAX–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE228",
+"r": "LAX–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE8204",
+"r": "LAX–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
 "f": "KE8208",
 "r": "LAX–ICN",
 "first": "2026-12-28",
 "last": "2026-12-28",
-"cargo": false
+"cargo": true
+},
+{
+"f": "KE9204",
+"r": "LAX–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE504",
+"r": "LHR–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE908",
@@ -2878,6 +2763,13 @@
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE592",
+"r": "MAD–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE914",
@@ -2936,11 +2828,25 @@
 "cargo": false
 },
 {
+"f": "KE514",
+"r": "MXP–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
 "f": "KE928",
 "r": "MXP–ICN",
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE9576",
+"r": "MXP–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE744",
@@ -2992,6 +2898,13 @@
 "cargo": false
 },
 {
+"f": "KE552",
+"r": "NRT–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
 "f": "KE702",
 "r": "NRT–ICN",
 "first": "2026-12-28",
@@ -3034,6 +2947,13 @@
 "cargo": false
 },
 {
+"f": "KE714Y",
+"r": "NRT–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": false
+},
+{
 "f": "KE716",
 "r": "NRT–ICN",
 "first": "2026-12-28",
@@ -3046,6 +2966,20 @@
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE8552",
+"r": "NRT–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE9552",
+"r": "NRT–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE2178",
@@ -3069,11 +3003,74 @@
 "cargo": false
 },
 {
+"f": "KE2186",
+"r": "OKJ–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": false
+},
+{
 "f": "KE38",
 "r": "ORD–ICN",
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE232",
+"r": "ORD–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE260",
+"r": "ORD–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE284",
+"r": "ORD–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE8232",
+"r": "ORD–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE8284",
+"r": "ORD–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE9232",
+"r": "ORD–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE542",
+"r": "OSL–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE8542",
+"r": "OSL–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE852",
@@ -3118,6 +3115,20 @@
 "cargo": false
 },
 {
+"f": "KE364",
+"r": "PEN–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE374",
+"r": "PEN–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
 "f": "KE486",
 "r": "PQC–ICN",
 "first": "2026-12-28",
@@ -3127,111 +3138,6 @@
 {
 "f": "KE970",
 "r": "PRG–ICN",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1505",
-"r": "PUS–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1511",
-"r": "PUS–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1521",
-"r": "PUS–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1539",
-"r": "PUS–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1551",
-"r": "PUS–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1563",
-"r": "PUS–CJU",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE2093",
-"r": "PUS–DAD",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1802",
-"r": "PUS–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1806",
-"r": "PUS–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1808",
-"r": "PUS–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1820",
-"r": "PUS–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1824",
-"r": "PUS–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1826",
-"r": "PUS–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1828",
-"r": "PUS–GMP",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE1836",
-"r": "PUS–GMP",
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
@@ -3272,46 +3178,25 @@
 "cargo": false
 },
 {
-"f": "KE2133",
-"r": "PUS–NGO",
+"f": "KE316",
+"r": "PVG–ICN",
 "first": "2026-12-28",
 "last": "2026-12-28",
-"cargo": false
+"cargo": true
 },
 {
-"f": "KE2129",
-"r": "PUS–NRT",
+"f": "KE326",
+"r": "PVG–ICN",
 "first": "2026-12-28",
 "last": "2026-12-28",
-"cargo": false
+"cargo": true
 },
 {
-"f": "KE2131",
-"r": "PUS–NRT",
+"f": "KE336",
+"r": "PVG–ICN",
 "first": "2026-12-28",
 "last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE2071",
-"r": "PUS–PVG",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE2081",
-"r": "PUS–TAO",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
-},
-{
-"f": "KE2085",
-"r": "PUS–TPE",
-"first": "2026-12-28",
-"last": "2026-12-28",
-"cargo": false
+"cargo": true
 },
 {
 "f": "KE882",
@@ -3363,6 +3248,13 @@
 "cargo": false
 },
 {
+"f": "KE492",
+"r": "RGN–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": false
+},
+{
 "f": "KE2032",
 "r": "RMQ–ICN",
 "first": "2026-12-28",
@@ -3391,6 +3283,20 @@
 "cargo": false
 },
 {
+"f": "KE234",
+"r": "SEA–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE262",
+"r": "SEA–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
 "f": "KE24",
 "r": "SFO–ICN",
 "first": "2026-12-28",
@@ -3403,6 +3309,13 @@
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE342",
+"r": "SGN–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE470",
@@ -3454,6 +3367,13 @@
 "cargo": false
 },
 {
+"f": "KE354",
+"r": "SIN–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
 "f": "KE642",
 "r": "SIN–ICN",
 "first": "2026-12-28",
@@ -3480,6 +3400,13 @@
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE8386",
+"r": "SIN–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE402",
@@ -3566,6 +3493,13 @@
 "cargo": false
 },
 {
+"f": "KE318",
+"r": "TSN–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
 "f": "KE806",
 "r": "TSN–ICN",
 "first": "2026-12-28",
@@ -3581,6 +3515,13 @@
 },
 {
 "f": "KE2044",
+"r": "UBN–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": false
+},
+{
+"f": "KE2046",
 "r": "UBN–ICN",
 "first": "2026-12-28",
 "last": "2026-12-28",
@@ -3606,6 +3547,13 @@
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE274",
+"r": "VCP–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 },
 {
 "f": "KE938",
@@ -3657,6 +3605,13 @@
 "cargo": false
 },
 {
+"f": "KE122",
+"r": "YNZ–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": false
+},
+{
 "f": "KE72",
 "r": "YVR–ICN",
 "first": "2026-12-28",
@@ -3676,6 +3631,20 @@
 "first": "2026-12-28",
 "last": "2026-12-28",
 "cargo": false
+},
+{
+"f": "KE282",
+"r": "YYZ–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
+},
+{
+"f": "KE286",
+"r": "YYZ–ICN",
+"first": "2026-12-28",
+"last": "2026-12-28",
+"cargo": true
 }
 ]
 }
