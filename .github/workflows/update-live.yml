@@ -1,0 +1,31 @@
+name: update-live
+on:
+  schedule:
+    - cron: "30 21 * * 0"   # 매주 월요일 06:30 KST (= 일요일 21:30 UTC)
+  workflow_dispatch:
+    inputs:
+      lookahead_days:
+        description: "며칠치 조회 (시험은 1, 정기 실행은 7)"
+        default: "1"
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: 현황판 수집
+        env:
+          AEDBX_KEY: ${{ secrets.AEDBX_KEY }}
+          LOOKAHEAD_DAYS: ${{ inputs.lookahead_days || '7' }}
+        run: python scripts/fetch_live.py
+      - name: 화물 SKD 대조
+        run: python scripts/compare_cargo.py
+      - name: 변경분 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/live.json data/cargo_report.md
+          git diff --cached --quiet || (git commit -m "Weekly live update $(date -u +%F)" && git push)

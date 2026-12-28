@@ -1,4 +1,4 @@
-const CACHE = "ke-lookup-v3";   // 데이터·화면을 바꿔 배포할 때 v2, v3 ... 로 올리기
+const CACHE = "ke-lookup-v4";   // 데이터·화면을 바꿔 배포할 때 v2, v3 ... 로 올리기
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -23,6 +23,16 @@ self.addEventListener("fetch", (e) => {
   if (req.mode === "navigate") {
     e.respondWith(
       caches.match("./index.html", { ignoreSearch: true }).then((hit) => hit || fetch(req))
+    );
+    return;
+  }
+  // 자동 갱신 데이터: 네트워크 우선(최신), 오프라인이면 마지막으로 받은 사본
+  if (url.pathname.endsWith("/data/live.json")) {
+    e.respondWith(
+      fetch(req).then((res) => {
+        if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+        return res;
+      }).catch(() => caches.match(req, { ignoreSearch: true }))
     );
     return;
   }
