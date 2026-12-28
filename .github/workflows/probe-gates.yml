@@ -1,6 +1,11 @@
 name: probe-gates
 on:
-  workflow_dispatch:   # 수동 실행 전용 (1회 약 4유닛). 저장소에 아무것도 쓰지 않음
+  workflow_dispatch:   # 수동 실행 전용. 저장소에 아무것도 쓰지 않음
+    inputs:
+      aerodatabox:
+        description: "AeroDataBox도 시험 (1회 약 4유닛)"
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -12,6 +17,6 @@ jobs:
         with: { python-version: "3.12" }
       - name: 게이트·주기장 채움 비율
         env:
-          AEDBX_KEY: ${{ secrets.AEDBX_KEY }}
+          AEDBX_KEY: ${{ inputs.aerodatabox && secrets.AEDBX_KEY || '' }}
           DATAGOKR_KEY: ${{ secrets.DATAGOKR_KEY }}
         run: python scripts/probe_gates.py
