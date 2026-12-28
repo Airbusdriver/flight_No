@@ -5,6 +5,7 @@ from datetime import timedelta, timezone
 
 API = "https://apis.data.go.kr/B551177/statusOfAllFltDeOdp"
 OPS = {"D": "getFltDeparturesDeOdp", "A": "getFltArrivalsDeOdp"}
+TRIES = 6             # 공공데이터포털 연결이 자주 끊겨 짧게 여러 번 시도한다
 KST = timezone(timedelta(hours=9))
 MOCK = os.environ.get("ICN_MOCK_DIR")   # 시험용: <오퍼레이션>_<날짜>_<P|C>.json 을 HTTP 대신 읽음
 
@@ -22,14 +23,14 @@ def call(d, day, kind="P"):
         q = urllib.parse.urlencode({"pageNo": 1, "numOfRows": 3000, "type": "json", "searchdtCode": "S", "searchDate": day,
                                     "searchFrom": "0000", "searchTo": "2400", "passengerOrCargo": kind})
         res, why = None, ""
-        for n in range(3):
+        for n in range(TRIES):
             try:
-                with urllib.request.urlopen(f"{API}/{op}?serviceKey={key}&{q}", timeout=60) as r:
+                with urllib.request.urlopen(f"{API}/{op}?serviceKey={key}&{q}", timeout=20) as r:
                     res = json.loads(r.read().decode("utf8", "replace")); break
             except urllib.error.HTTPError as e: why = f"HTTP {e.code}"
             except ValueError: why = "JSON 아님"
-            except OSError as e: why = f"연결 실패 {type(e).__name__}"
-            time.sleep(5 * (n + 1))
+            except OSError as e: why = f"연결 실패 {getattr(e, 'reason', None) or type(e).__name__}"
+            print(f"{where}: {n + 1}차 실패 — {why}", flush=True); time.sleep(min(10 * (n + 1), 30))
         if res is None: sys.exit(f"{where}: {why}")
     res = res.get("response") or {}
     code = (res.get("header") or {}).get("resultCode")
