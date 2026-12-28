@@ -22,7 +22,7 @@ DAYS = int(os.environ.get("LOOKAHEAD_DAYS", "7"))
 WIN = int(os.environ.get("WINDOW_HOURS", "12"))
 BASE = os.environ.get("AEDBX_BASE", "https://prod.api.market/api/v1/aedbx/aerodatabox").rstrip("/")
 HDR = os.environ.get("AEDBX_KEY_HEADER", "x-api-market-key")
-KEY = os.environ.get("AEDBX_KEY", "")
+KEY = os.environ.get("AEDBX_KEY", "").strip()
 MOCK = os.environ.get("AEDBX_MOCK_DIR")
 
 
@@ -74,6 +74,8 @@ def extract(resp, airport):
 def main():
     if not KEY and not MOCK:
         sys.exit("AEDBX_KEY 가 없습니다 (GitHub Secret 에 등록하세요).")
+    if KEY and (not KEY.isascii() or len(KEY) > 200 or any(c.isspace() for c in KEY)):
+        sys.exit("AEDBX_KEY 값이 API 키 형식이 아닙니다(공백·한글·이모지 포함 또는 너무 김). 키 문자열만 다시 등록하세요.")
     today = datetime.now(KST).replace(hour=0, minute=0, second=0, microsecond=0)
     found, calls = {}, 0
     for ap in AIRPORTS:
