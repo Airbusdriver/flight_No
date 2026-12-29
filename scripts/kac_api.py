@@ -31,7 +31,8 @@ def page(op, day, no):
 
 
 def flights(op, day):
-    """그 날짜가 운항 기간에 들어가는 편: [(편명, 출발, 도착, 항공사 이름, 종료일)]. 출발 = startcity/city, 도착 = arrivalcity/airport (IoType 과 무관)"""
+    """그 날짜가 운항 기간에 들어가는 편: [(편명, 출발, 도착, 항공사 이름, 종료일)]. 국내선은 startcity→arrivalcity.
+    국제선은 city→airport 로 적혀 있으나 IoType 이 OUT(한국 출발)이면 반대로 airport→city 다 (KE 내장 자료와 대조해 확인, 2026-12-29)"""
     if MOCK: rows = json.load(open(os.path.join(MOCK, f"{op}_{day}.json"), encoding="utf8"))
     else:
         rows, no = [], 1
@@ -44,6 +45,11 @@ def flights(op, day):
             if not i: raise KacError(f"{op} {day}: 전체 {b.get('totalCount')} 중 {len(rows)}건만 받음")
             no += 1
     p, a, b = ("domestic", "startcityCode", "arrivalcityCode") if op == "dom" else ("international", "cityCode", "airportCode")
-    return [(str(r.get(p + "Num") or "").strip().upper(), str(r.get(a) or "").strip().upper(), str(r.get(b) or "").strip().upper(),
-             str(r.get("airlineKorean") or "").strip(), str(r.get(p + "Eddate") or "")[:10])
-            for r in rows if any(r.get(p + d) == "Y" for d in DAYS)]
+    out = []
+    for r in rows:
+        if not any(r.get(p + d) == "Y" for d in DAYS): continue
+        g = lambda k: str(r.get(k) or "").strip()
+        o, d = g(a).upper(), g(b).upper()
+        if op == "int" and g("internationalIoType").upper() == "OUT": o, d = d, o
+        out.append((g(p + "Num").upper(), o, d, g("airlineKorean"), g(p + "Eddate")[:10]))
+    return out
