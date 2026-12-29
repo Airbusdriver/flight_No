@@ -1,0 +1,74 @@
+시험 2026-12-29 09:04Z · 키 있음
+latest 72h: HTTP 200
+  ratelimit-policy: minute;q=10;w=60, hour;q=100;w=3600, day;q=500;w=86400
+  ratelimit: minute;a=9;w=48, hour;a=99;w=3348, day;a=499;w=53748
+  x-ratelimit-limit: 500
+  x-ratelimit-remaining: 499
+  x-ratelimit-reset: 1798588800
+  필드: id, airport, type, letter, atisTime, issuedAt, available, text, crcOk, groundAddress, firstMessageId, firstReceivedAt, lastReceivedAt, receptions
+RKSI arrival R 발행 4분 전 · 수신 2분 전 · CRC True · 유효 True · 본문 389자
+RKSI departure M 발행 364분 전 · 수신 352분 전 · CRC True · 유효 True · 본문 387자
+RKSS arrival O 발행 64분 전 · 수신 60분 전 · CRC True · 유효 True · 본문 424자
+RKSS departure D 발행 528분 전 · 수신 496분 전 · CRC True · 유효 True · 본문 358자
+RKPC arrival Q 발행 38분 전 · 수신 28분 전 · CRC True · 유효 True · 본문 548자
+RKPC departure M 발행 244분 전 · 수신 219분 전 · CRC True · 유효 True · 본문 485자
+RKPK arrival R 발행 42분 전 · 수신 38분 전 · CRC True · 유효 True · 본문 800자
+RKPK departure J 발행 422분 전 · 수신 421분 전 · CRC True · 유효 True · 본문 843자
+RJAA arrival D 발행 2분 전 · 수신 2분 전 · CRC True · 유효 True · 본문 295자
+RJAA departure B 발행 33분 전 · 수신 31분 전 · CRC True · 유효 True · 본문 209자
+RJTT arrival X 발행 1분 전 · 수신 1분 전 · CRC True · 유효 True · 본문 266자
+RJTT departure T 발행 98분 전 · 수신 98분 전 · CRC True · 유효 True · 본문 261자
+RJBB arrival G 발행 1분 전 · 수신 0분 전 · CRC True · 유효 True · 본문 173자
+RJBB departure F 발행 24분 전 · 수신 23분 전 · CRC True · 유효 True · 본문 171자
+RJGG arrival Q 발행 72분 전 · 수신 72분 전 · CRC True · 유효 True · 본문 174자
+RJGG departure B 발행 530분 전 · 수신 529분 전 · CRC True · 유효 True · 본문 168자
+RJFF arrival A 발행 22분 전 · 수신 21분 전 · CRC True · 유효 True · 본문 274자
+RJFF departure O 발행 330분 전 · 수신 329분 전 · CRC True · 유효 True · 본문 288자
+ZSPD arrival Y 발행 34분 전 · 수신 13분 전 · CRC True · 유효 True · 본문 315자
+ZSPD departure X 발행 64분 전 · 수신 43분 전 · CRC True · 유효 True · 본문 274자
+ZSPD enroute None 발행 1649분 전 · 수신 1649분 전 · CRC True · 유효 True · 본문 308자
+RCTP arrival P 발행 12분 전 · 수신 2분 전 · CRC True · 유효 True · 본문 563자
+RCTP departure M 발행 74분 전 · 수신 66분 전 · CRC True · 유효 True · 본문 571자
+VHHH arrival H 발행 64분 전 · 수신 2분 전 · CRC True · 유효 True · 본문 272자
+VHHH departure S 발행 60분 전 · 수신 59분 전 · CRC True · 유효 True · 본문 231자
+VHHH enroute None 발행 147분 전 · 수신 141분 전 · CRC True · 유효 True · 본문 705자
+VTBS arrival C 발행 34분 전 · 수신 3분 전 · CRC True · 유효 True · 본문 343자
+VTBS departure R 발행 4분 전 · 수신 1분 전 · CRC True · 유효 True · 본문 439자
+WIII None S 발행 3분 전 · 수신 2분 전 · CRC True · 유효 True · 본문 161자
+WSSS arrival D 발행 4분 전 · 수신 1분 전 · CRC True · 유효 True · 본문 388자
+WSSS departure U 발행 64분 전 · 수신 50분 전 · CRC True · 유효 True · 본문 342자
+NZAA None E 발행 9분 전 · 수신 8분 전 · CRC False · 유효 True · 본문 364자
+NZAA arrival E 발행 49분 전 · 수신 1분 전 · CRC True · 유효 True · 본문 357자
+NZAA departure D 발행 107분 전 · 수신 69분 전 · CRC True · 유효 True · 본문 341자
+NZAA enroute B 발행 179분 전 · 수신 163분 전 · CRC True · 유효 True · 본문 363자
+LEBL arrival A 발행 24분 전 · 수신 13분 전 · CRC True · 유효 True · 본문 275자
+LEBL departure Z 발행 1004분 전 · 수신 997분 전 · CRC True · 유효 True · 본문 165자
+LEMD arrival P 발행 24분 전 · 수신 16분 전 · CRC True · 유효 True · 본문 174자
+LEMD departure H 발행 14분 전 · 수신 10분 전 · CRC True · 유효 True · 본문 158자
+LIRF arrival Q 발행 8분 전 · 수신 4분 전 · CRC True · 유효 True · 본문 277자
+LIRF departure Q 발행 48분 전 · 수신 45분 전 · CRC False · 유효 True · 본문 190자
+LIMC arrival O 발행 14분 전 · 수신 2분 전 · CRC True · 유효 True · 본문 132자
+LIMC departure L 발행 44분 전 · 수신 28분 전 · CRC True · 유효 True · 본문 253자
+EDDF arrival S 발행 44분 전 · 수신 29분 전 · CRC True · 유효 True · 본문 386자
+EDDF departure I 발행 254분 전 · 수신 245분 전 · CRC True · 유효 True · 본문 200자
+EGLL arrival V 발행 14분 전 · 수신 1분 전 · CRC True · 유효 True · 본문 296자
+EGLL departure H 발행 44분 전 · 수신 20분 전 · CRC True · 유효 True · 본문 462자
+LFPG arrival V 발행 12분 전 · 수신 6분 전 · CRC True · 유효 True · 본문 427자
+CYYZ arrival S 발행 64분 전 · 수신 31분 전 · CRC True · 유효 True · 본문 318자
+KJFK arrival A 발행 73분 전 · 수신 5분 전 · CRC True · 유효 True · 본문 358자
+KJFK departure Y 발행 126분 전 · 수신 108분 전 · CRC True · 유효 True · 본문 347자
+KLAX None N 발행 371분 전 · 수신 361분 전 · CRC True · 유효 True · 본문 646자
+KLAX arrival A 발행 11분 전 · 수신 2분 전 · CRC True · 유효 True · 본문 714자
+KLAX departure Z 발행 71분 전 · 수신 30분 전 · CRC True · 유효 True · 본문 699자
+KORD None U 발행 3913분 전 · 수신 3904분 전 · CRC True · 유효 True · 본문 745자
+KORD arrival I 발행 13분 전 · 수신 12분 전 · CRC True · 유효 True · 본문 574자
+KORD departure D 발행 114분 전 · 수신 102분 전 · CRC False · 유효 True · 본문 190자
+KONT None V 발행 3851분 전 · 수신 3804분 전 · CRC True · 유효 True · 본문 442자
+KONT arrival S 발행 26분 전 · 수신 9분 전 · CRC True · 유효 True · 본문 472자
+KONT departure P 발행 131분 전 · 수신 115분 전 · CRC True · 유효 True · 본문 507자
+PHNL None Z 발행 251분 전 · 수신 246분 전 · CRC True · 유효 True · 본문 611자
+PHNL arrival D 발행 71분 전 · 수신 61분 전 · CRC True · 유효 True · 본문 675자
+PHNL departure D 발행 71분 전 · 수신 67분 전 · CRC False · 유효 True · 본문 190자
+RKSI 최근 72시간 이력: HTTP 200 · 200건 이상
+RJTT 최근 72시간 이력: HTTP 200 · 200건 이상
+VHHH 최근 72시간 이력: HTTP 200 · 190건
