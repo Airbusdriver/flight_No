@@ -17,6 +17,7 @@ for x in BASE:
 pax = {x[1] for x in BASE if len(x) <= 2}
 seen = {}
 for x in live["flights"]:
+    if not x["f"].startswith("KE"): continue   # SKD는 KE 화물기만 — 다른 항공사는 대조하지 않는다
     seen.setdefault(x["f"], []).append(x)
 
 def codes(route):
