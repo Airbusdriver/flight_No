@@ -2,16 +2,16 @@ import os,json,urllib.request,urllib.parse,urllib.error,time
 K=os.environ["DATAGOKR_KEY"].strip(); K=K if "%" in K else urllib.parse.quote(K,safe="")
 B="https://apis.data.go.kr/B551178/flight-schedule"
 def g(op,**q):
-    for n in range(4):
+    for n in range(10):
         try:
-            with urllib.request.urlopen(f"{B}/{op}?serviceKey={K}&"+urllib.parse.urlencode({"type":"json",**q}),timeout=30) as r: return r.status,r.read().decode("utf8","replace")
+            with urllib.request.urlopen(f"{B}/{op}?serviceKey={K}&"+urllib.parse.urlencode({"type":"json",**q}),timeout=15) as r: return r.status,r.read().decode("utf8","replace")
         except urllib.error.HTTPError as e: return e.code,e.read().decode("utf8","replace")
         except Exception as e: x=type(e).__name__; time.sleep(5)
     return 0,x
 N=int(os.environ.get("N","100"))
 def show(*a): print(*[str(x).replace(K,"***") for x in a],flush=True)
 
-for n in (100,200,300,500,999):
+for n in (100,500):
     s,x=g("dom",pageNo=1,numOfRows=n,schDate="20261230"); show("SIZE",n,s,len(x),x[:160].replace("\n"," "))
 from collections import Counter
 W=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]
