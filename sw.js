@@ -1,4 +1,4 @@
-const CACHE = "ke-lookup-v5";   // 데이터·화면을 바꿔 배포할 때 v2, v3 ... 로 올리기
+const CACHE = "ke-lookup-v6";   // 데이터·화면을 바꿔 배포할 때 v2, v3 ... 로 올리기
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -8,7 +8,7 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((ks) => Promise.all(ks.filter((k) => k.startsWith("ke-lookup-") && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
