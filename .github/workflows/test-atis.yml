@@ -1,0 +1,22 @@
+name: test-atis
+on:
+  push:
+    branches: [atis-test]
+    paths: [scripts/test_atis.py, .github/workflows/test-atis.yml]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: airframes.io ATIS 시험
+        env:
+          AIRFRAMES_API_KEY: ${{ secrets.AIRFRAMES_API_KEY }}
+        run: python3 scripts/test_atis.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add atis-test-report.txt
+          git commit -m "ATIS test report" && git push
