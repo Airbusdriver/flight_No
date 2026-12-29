@@ -1,0 +1,9 @@
+OPTIONS: HTTP 204
+  access-control-allow-origin: https://airbusdriver.github.io
+  access-control-allow-methods: GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS
+  access-control-allow-headers: x-api-key
+  access-control-max-age: 7200
+  access-control-expose-headers: X-Total-Count,X-Result-Count,X-Page,X-Per-Page,X-Total-Pages,X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset,RateLimit,RateLimit-Policy,Retry-After,X-Request-ID
+GET: HTTP 200
+  access-control-allow-origin: https://airbusdriver.github.io
+  access-control-expose-headers: X-Total-Count,X-Result-Count,X-Page,X-Per-Page,X-Total-Pages,X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset,RateLimit,RateLimit-Policy,Retry-After,X-Request-ID
