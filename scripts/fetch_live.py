@@ -8,17 +8,20 @@ def g(op,**q):
         except urllib.error.HTTPError as e: return e.code,e.read().decode("utf8","replace")
         except Exception as e: x=type(e).__name__; time.sleep(5)
     return 0,x
+N=int(os.environ.get("N","100"))
 def show(*a): print(*[str(x).replace(K,"***") for x in a],flush=True)
 
+for n in (100,200,300,500,999):
+    s,x=g("dom",pageNo=1,numOfRows=n,schDate="20261230"); show("SIZE",n,s,len(x),x[:160].replace("\n"," "))
 from collections import Counter
 W=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]
 for op,p in (("dom","domestic"),("int","international")):
     for day,wd in (("20261230","Wed"),("20270102","Sat")):
         A=[];pg=1
         while True:
-            s,x=g(op,pageNo=pg,numOfRows=1000,schDate=day)
+            s,x=g(op,pageNo=pg,numOfRows=N,schDate=day)
             try: b=json.loads(x)["response"]["body"]
-            except Exception: show("ERR",s,x[:300]); break
+            except Exception: show("ERR",s,x[:300]); raise SystemExit
             i=b.get("items") or {}; i=i.get("item") or [] if isinstance(i,dict) else i
             i=[i] if isinstance(i,dict) else i
             A+=i; 
